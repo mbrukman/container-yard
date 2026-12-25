@@ -36,20 +36,31 @@ For example, you can:
 * Podman, Docker, or other OCI container tools
 * virtual machines
 
+<details>
+<summary>See a detailed comparison of various approaches</summary>
+
 Each of these approaches has some pros and cons, some are heavier- or
 lighter-weight than others. A full comparison of the similarities and
 differences is beyond the scope of this README, but here's a brief overview:
 
-| Tool                 | Primary Use Case                             | Privilege Required                     | Kernel / Isolation Tech                                        | Image / Packaging              |
-| :------------------- | :------------------------------------------- | :------------------------------------- | :------------------------------------------------------------- | :----------------------------- |
-| **chroot**           | Basic filesystem isolation / recovery        | **Root**                               | Filesystem root pointer change                                 | Directory tree                 |
-| **FreeBSD Jail**     | Full OS-level virtualization (BSD)           | **Root**                               | FreeBSD kernel jail subsystem                                  | Full base OS tree              |
-| **Bubblewrap**       | Desktop app sandboxing (e.g., Flatpak)       | **Unprivileged** (User namespaces)     | Linux Namespaces, Bind Mounts, Seccomp                         | None (uses host mounts)        |
-| **LXC / LXD**        | System containers (full Linux VMs-lite)      | Root or Unprivileged                   | Namespaces, Cgroups, AppArmor/SELinux                          | OS rootfs tarballs/images      |
-| **Podman**           | Daemonless application containers            | **Unprivileged** (Rootless by default) | Namespaces, Cgroups, OverlayFS                                 | OCI / Docker Images            |
-| **Docker**           | Application/microservice deployment          | **Root** (via background daemon)       | Namespaces, Cgroups, OverlayFS                                 | OCI / Docker Images            |
-| **Virtual Machines** | Strongest isolation / running different OSes | Root / Hypervisor access (e.g., KVM)   | Hardware virtualization (VT-x / AMD-V) + separate guest kernel | Disk images (QCOW2, VMDK, ISO) |
+| Tool                 | Category / Layer      | Primary Use Case                             | Privilege Required                          | Kernel / Isolation Tech                         | Image / Packaging              |
+| :------------------- | :-------------------- | :------------------------------------------- | :------------------------------------------ | :---------------------------------------------- | :----------------------------- |
+| **chroot**           | OS Primitive          | Basic filesystem isolation / recovery        | Root                                        | Filesystem root pointer change                  | Directory tree                 |
+| **FreeBSD Jail**     | System Container      | Full OS-level virtualization (BSD)           | Root                                        | FreeBSD kernel jail subsystem                   | Full base OS tree              |
+| **Bubblewrap**       | Sandbox CLI           | Desktop app sandboxing (e.g., Flatpak)       | Unprivileged (User namespaces)              | Linux Namespaces, Bind Mounts, Seccomp          | None (uses host mounts)        |
+| **LXC / LXD**        | System Container      | System containers (full Linux VMs-lite)      | Root or Unprivileged                        | Namespaces, Cgroups, AppArmor/SELinux           | OS rootfs tarballs/images      |
+| **Podman**           | Container Engine      | Daemonless application containers            | Unprivileged (Rootless by default)          | Namespaces, Cgroups, OverlayFS                  | OCI / Docker Images            |
+| **Docker**           | Container Engine      | Application/microservice deployment          | Root (via background daemon)                | Namespaces, Cgroups, OverlayFS                  | OCI / Docker Images            |
+| **CRI-O**            | K8s CRI Runtime       | Lightweight Kubernetes container runtime     | Root or Unprivileged (Rootless)             | Delegates to OCI runtimes (runc/crun)           | OCI Images                     |
+| **runc**             | OCI Low-Level Runtime | Default reference OCI runtime (Go)           | Root or Unprivileged (Rootless)             | Namespaces, Cgroups, Seccomp, LSMs              | OCI Runtime Bundle             |
+| **crun**             | OCI Low-Level Runtime | Fast, low-memory OCI runtime (C)             | Root or Unprivileged (Rootless)             | Namespaces, Cgroups, Seccomp, LSMs              | OCI Runtime Bundle             |
+| **Sysbox**           | OCI System Runtime    | Run systemd, Docker, K8s inside containers   | Rootless (maps container root to host user) | User namespaces, procfs/sysfs virtualization    | OCI Runtime Bundle / Images    |
+| **gVisor (runsc)**   | Sandboxed OCI Runtime | Untrusted multi-tenant workloads             | Root or Unprivileged                        | User-space kernel (Go) intercepting syscalls    | OCI Runtime Bundle / Images    |
+| **Kata Containers**  | MicroVM OCI Runtime   | VM-level security for OCI containers         | Root / Hypervisor access (KVM)              | Lightweight MicroVM + dedicated guest kernel    | OCI Runtime Bundle / Images    |
+| **Firecracker**      | MicroVM VMM           | Serverless functions & multi-tenant VMs      | Root / Hypervisor access (KVM)              | Minimalist Rust VMM + guest kernel              | Raw kernel + ext4 rootfs image |
+| **Virtual Machines** | Full Hypervisor       | Strongest isolation / running different OSes | Root / Hypervisor access (e.g., KVM)        | Hardware virtualization (VT-x/AMD-V) + guest OS | Disk images (QCOW2, VMDK, ISO) |
 
+</details>
 
 ## Approach in this repo
 
