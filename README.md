@@ -11,17 +11,16 @@ A collection of isolated / containerized applications.
 
 Why isolate or containerize applications? Because various apps either have bugs
 or features (you decide which) which may end up exfiltrating or deleting your
-data. There are many examples, here are just a few I came across that were
-well-publicized:
+data. There are many examples, here are just a few well-publicized instances:
 
-* 2026-Nov: [Coding Agents Copy Your Secrets to a Hidden File. Thousands Are on GitHub](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again),
-  [Hacker News](https://news.ycombinator.com/item?id=50407882) discussion
+* 2026-Nov: [Coding Agents Copy Your Secrets to a Hidden File. Thousands Are on GitHub](https://apiiro.com/blog/coding-agents-leaking-secrets-github-dont-ask-again)
+  * See also: [Hacker News](https://news.ycombinator.com/item?id=50407882) discussion
 * 2026-Aug: [Nine AI coding agent incidents (in 2025–2026) that ended with deleted data](https://adversa.ai/blog/ai-coding-agent-incidents/)
-* 2026-Jul: [Grok Build uploaded entire home directories, including SSH private keys, password manager database, etc. to cloud storage bucket](https://simonwillison.net/2026/Jul/15/grok-build/),
-  [The Register](https://www.theregister.com/ai-and-ml/2026/07/14/musk-promises-purge-after-grok-build-caught-sending-entire-repos-to-the-cloud/5271123) article
+* 2026-Jul: [Grok Build uploaded entire home directories, including SSH private keys, password manager database, etc. to cloud storage bucket](https://simonwillison.net/2026/Jul/15/grok-build/)
+  * See also: [The Register](https://www.theregister.com/ai-and-ml/2026/07/14/musk-promises-purge-after-grok-build-caught-sending-entire-repos-to-the-cloud/5271123) article
 * 2026-Jun: [Coding Agent Horror Stories: The `rm -rf ~/` Incident](https://www.docker.com/blog/coding-agent-horror-stories-the-rm-rf-incident/)
-* 2015-Jan: [Moved `~/.local/share/steam`. Ran steam. It deleted everything on system owned by user.](https://github.com/ValveSoftware/steam-for-linux/issues/3671),
-  [The Register](https://www.theregister.com/software/2015/01/17/scary-code-of-the-week-valve-steam-cleans-linux-pcs-if-youre-not-careful/1263309) article
+* 2015-Jan: [Moved `~/.local/share/steam`. Ran steam. It deleted everything on system owned by user.](https://github.com/ValveSoftware/steam-for-linux/issues/3671)
+  * See also: [The Register](https://www.theregister.com/software/2015/01/17/scary-code-of-the-week-valve-steam-cleans-linux-pcs-if-youre-not-careful/1263309) article
 * 2011-May: [install script does `rm -rf /usr` for ubuntu](https://github.com/MrMEEE/bumblebee-Old-and-abbandoned/issues/123)
 
 ## How to address this?
