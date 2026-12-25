@@ -82,7 +82,7 @@ case "${CMD}" in
     "${CMD}"
     ;;
   *)
-    echo "Invalid command: '${1:-}'; available: build, run, shell" >&2
+    echo "Invalid command: '${CMD}'; available: build, run, shell" >&2
     exit 1
     ;;
 esac
