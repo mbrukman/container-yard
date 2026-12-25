@@ -54,21 +54,17 @@ RUN apt-get update -qq > /dev/null \
 #
 # Thus, we install it manually from Google's APT repo.
 ARG GOOGLE_KEY="/etc/apt/trusted.gpg.d/google.asc"
-RUN curl -fsSL "https://dl.google.com/linux/linux_signing_key.pub" \
-    | tee "${GOOGLE_KEY}" > /dev/null
-RUN echo "deb [arch=amd64 signed-by=${GOOGLE_KEY}] https://dl.google.com/linux/chrome/deb/ stable main" \
-    | tee "/etc/apt/sources.list.d/google-chrome.list" > /dev/null
+RUN curl -fsSL "https://dl.google.com/linux/linux_signing_key.pub" -o "${GOOGLE_KEY}" \
+    && echo "deb [arch=amd64 signed-by=${GOOGLE_KEY}] https://dl.google.com/linux/chrome/deb/ stable main" \
+       > "/etc/apt/sources.list.d/google-chrome.list"
 
-# Install Antigravity dependencies.
+# Install everything in a single command as an optimization, separated into
+# groups visually for easier maintenance and sorting:
 #
-# We are going to run another `apt-get install` below, so let's not clean up
-# here so we don't need to run `apt-get update` immediately aftwards to get the
-# same data back.
-#
-# hadolint ignore=DL3009
+# Group 1. Antigravity direct dependencies.
+# Group 2. Misc development tools and utilities.
 RUN apt-get update -qq > /dev/null \
     && apt-get install -qq -y --no-install-recommends \
-        google-chrome-stable \
         libasound2t64 \
         libatk1.0-0 \
         libatk-bridge2.0-0 \
@@ -82,14 +78,12 @@ RUN apt-get update -qq > /dev/null \
         libnspr4 \
         libnss3 \
         libx11-xcb1 \
-        > /dev/null
-
-# Install development tools.
-RUN apt-get install -qq -y --no-install-recommends \
+        \
         clang \
         clangd \
         gdb \
         git \
+        google-chrome-stable \
         less \
         meson \
         sudo \
@@ -100,18 +94,23 @@ RUN apt-get install -qq -y --no-install-recommends \
 
 # Ubuntu comes with a user account `ubuntu` with uid=1000, gid=1000.
 # If this matches your user account, you're all set with this config.
-ARG UNAME ubuntu
-RUN echo "${UNAME} ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
-ARG HOME="/home/${UNAME}"
+ARG UNAME="ubuntu" \
+    HOME="/home/${UNAME}"
 WORKDIR "${HOME}"
-VOLUME "${HOME}"
-VOLUME "${HOME}/projects"
+
+# Add simple passwordless `sudo` for this user.
+# Must be done *after* installing `sudo` above.
+RUN echo "${UNAME} ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
+
+# Drop root permissions and switch to user mode.
 USER "${UNAME}"
 
 # Install Antigravity IDE or app outside of the container so it can be updated
 # easily without having to rebuild the container every time.
-VOLUME "/opt/antigravity-ide"
-VOLUME "/opt/antigravity"
+VOLUME "${HOME}" \
+       "${HOME}/projects" \
+       "/opt/antigravity-ide" \
+       "/opt/antigravity"
 
 # Set this to "ide" or "app" and map at least the required volume above.
 ENV ANTIGRAVITY ide
