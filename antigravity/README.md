@@ -2,6 +2,14 @@
 
 [Antigravity](https://antigravity.google/) is an agentic IDE from Google.
 
+> [!IMPORTANT]
+> This configuration is for running a Linux container on Linux, specifically,
+> we are running Ubuntu 26.04 in a container on a host also running Ubuntu
+> 26.04; if you are trying to run a different version or distribution on the
+> host or the container, or if you run this container on another operating
+> system, you may have to make some adjustments, but this is beyond the scope
+> of this guide.
+
 ## Prerequisites
 
 0. Create a file `local.sh` with the vars set at the top of `runner.sh` to

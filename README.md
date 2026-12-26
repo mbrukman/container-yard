@@ -73,7 +73,7 @@ applications you run on your machine from the rest of your system.
 
 ## Containerized applications in this repo
 
-* [Antigravity](antigravity)
+* [Antigravity](antigravity) by Google
 
 ## License
 
