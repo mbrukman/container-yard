@@ -4,7 +4,29 @@
 
 ## Prerequisites
 
-1. Install [Antigravity](https://antigravity.google/) locally.
+0. Create a file `local.sh` with the vars set at the top of `runner.sh` to
+   update them. We discuss some of the key variables to configure below.
+
+1. Install [Antigravity](https://antigravity.google/) IDE, app, or both
+   locally.
+
+   To avoid pulling in too many dependencies onto your base system (rather than
+   into the container, where they will be needed), we recommend downloading and
+   unpacking the tarball.
+
+   For example, you can Antigravity in your `local.sh` for the IDE as follows:
+
+   ```sh
+   ANTIGRAVITY_IDE_INSTALL="${HOME}/Downloads/Antigravity IDE"
+   ANTIGRAVITY="ide"
+   ```
+
+   or as follows for the Antigravity app:
+
+   ```sh
+   ANTIGRAVITY_APP_INSTALL="${HOME}/Downloads/Antigravity"
+   ANTIGRAVITY="app"
+   ```
 
 2. Install Podman:
 
@@ -13,8 +35,11 @@
    ```
 
    You can also use Docker if you have that available and prefer it, or another
-   container builder and runner tool, but you'll have to update the `runner.sh`
-   script accordingly.
+   container builder and runner tool, which you can override in `local.sh` via:
+
+   ```sh
+   CONTAINER_TOOL="docker"
+   ```
 
 ## Build and run the container
 
@@ -25,23 +50,14 @@
    ```
 
 2. Configure your local environment, e.g., Antigravity IDE and/or app install
-   directory, your work directory, etc.
+   directory (as described above), your work directory, etc.
 
-   Create a file `local.sh` with the vars set at the top of `runner.sh` to
-   update them.
-
-   For example, if you download the Antigravity IDE and/or app tarball and
-   expand them in your `${HOME}/Downloads` folder, and you are working on some
-   projects in `${HOME}/projects` directory, configure `local.sh` as follows:
+   For example, if you are working on some projects in `${HOME}/projects`
+   directory, configure `local.sh` as follows:
 
    ```sh
-   ANTIGRAVITY_APP_INSTALL="${HOME}/Downloads/Antigravity"
-   ANTIGRAVITY_IDE_INSTALL="${HOME}/Downloads/Antigravity IDE"
-   ANTIGRAVITY="ide"
    MAPPED_PROJ_DIR="${HOME}/projects"
    ```
-
-   To run Antigravity app (not IDE), set `ANTIGRAVITY=app` instead.
 
 3. Start Antigravity IDE inside the container:
 
